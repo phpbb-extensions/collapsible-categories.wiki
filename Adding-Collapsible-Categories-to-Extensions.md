@@ -1,3 +1,5 @@
+## NOTE: THIS IS A DRAFT. CONTENT IS SUBJECT TO CHANGE
+
 Adding Collapsible Forum Categories to an existing extension should be fairly easy for an extension author to achieve.
 
 Collapsible Categories (C.C.) is based around the structure of phpBB Prosilver's forum category layout. That's the element with the `forabg` class and the content to be hidden inside the `topiclist forums` element. If your extension already uses these classes and elements, it should be very easy to integrate. If not, you may need to re-work your extension or more deeply integrate new code into your extension based off of C.C. template, javascript and CSS files.
