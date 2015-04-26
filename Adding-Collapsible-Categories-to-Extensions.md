@@ -2,17 +2,18 @@
 
 Adding Collapsible Forum Categories to an existing extension should be fairly easy for an extension author to achieve.
 
-Collapsible Categories (C.C.) is based around the structure of phpBB Prosilver's forum category layout. That's the element with the `forabg` class and the content to be hidden inside the `topiclist forums` element. If your extension already uses these classes and elements, it should be very easy to integrate. If not, you may need to re-work your extension or more deeply integrate new code into your extension based off of C.C. template, javascript and CSS files.
+Collapsible Categories (CC) is based around the structure of phpBB Prosilver's forum category layout. That's the element with the `forabg` class and the content to be hidden inside the element with the `topiclist forums` classes. If your extension already uses these classes and elements, it should be very easy to integrate. If not, you may need to re-work your extension or more deeply integrate new code into your extension based off of CC's template, javascript and CSS files.
 
-This guide will use the Welcome on Index (W.o.I.) extension by Stoker as an example.
+This guide will use the Welcome on Index (WOI) extension by Stoker as an example.
 
-There are three W.o.I. files that require modification:
+There are three WOI files that require modification:
 
-#### The Template Code:
-C.C. template events are designed for the `forumrow` loop and can not be used by this extension. W.o.I. displays a single `forabg` element on the index page, so we need to hard code some template code into the W.o.I. `index_body_mark_forums_before.html` file, loosely based on what is in C.C. template events.
+## The Template Code:
 
-First add the following anchor point just before `<div class="forabg">` so you have:
-```php
+CC's template events are designed for the `forumrow` loop and can not be used by WOI. WOI displays a single (non-looped) `forabg` element on the index page, so we need to hard code some template code into the WOI `index_body_mark_forums_before.html` file, loosely based on what is in CC's template events.
+
+Add the following anchor point just before `<div class="forabg">` so you have:
+```html
 <a class="category<!-- IF S_FOO_HIDDEN --> hidden-category<!-- ENDIF -->" 
     style="display: none; height: 0"></a>
 	<div class="forabg">
@@ -20,7 +21,7 @@ First add the following anchor point just before `<div class="forabg">` so you h
 Note that it has a custom variable `S_FOO_HIDDEN`. It can be renamed to whatever makes sense for your extension.
 
 Next add the button code after the first closing `<dl>` tag, so you have something like:
-```php
+```html
 <dl class="icon">
 	<dt><div class="list-inner" style="width:90%;">{L_WELCOME_TO_MOD} {SITENAME}</div></dt>
 </dl>
@@ -32,12 +33,12 @@ Next add the button code after the first closing `<dl>` tag, so you have somethi
     title="{L_COLLAPSIBLE_CATEGORIES_TITLE}" 
     style="display: none;"></a>
 ```
-Note the custom variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN`
+Note the custom variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN`.
 
-#### The Event Listener:
-Now we need to assign those two template variables using code based off of C.C. own event listener.
+## The Event Listener:
+Now we need to assign those two template variables using code based off of CC's own event listener.
 
-In W.o.I. event.php class, add the following code to the `main()` function:
+In WOI's `event.php` class, add the following code to the `main()` function:
 ```php
 if ($this->operator !== null)
 {
@@ -50,9 +51,9 @@ if ($this->operator !== null)
 	));
 }
 ```
-The `main()` function is the event used to load W.o.I. so it is the logical localtion to define our two template events. Note that our code uses the `$template`, `$helper` and C.C. `$operator` objects, so those need to be added to the class constructor as dependencies.
+The `main()` function is the event used to load WOI so it is the logical location to define our two template events. Note that our code uses the `$template`, `$helper` and CC `$operator` objects, so those need to be added to the class constructor as dependencies.
 
-In order to allow W.o.I. to function in case C.C. is not installed, we need to make sure C.C. is an optional dependecy. This is done by making the `$operator` from C.C. default to `null` in the contructor, and is also the reason the above code is wrapped in a conditional `if ($this->operator !== null)`.
+In order to allow WOI to function in case CC is not installed, we need to make sure CC is an optional dependency. This is done by making the `$operator` from CC default to `null` in the constructor, and is also the reason the above code is wrapped in the conditional `if ($this->operator !== null)`.
 
 The constructor should look like:
 ```php
@@ -70,8 +71,8 @@ public function __construct(
 }
 ```
 
-#### The services.yml
-Finally, the services.yml needs to be updated with the additional dependecies we added to the event class constructor. Special note should be paid to the C.C. Operator class, which is made optional by adding a `?` to it:
+## The services.yml
+Finally, the `services.yml` needs to be updated with the additional dependencies we added to the event class constructor. Special note should be paid to the CC operator class, which is made optional by adding a `?` to it:
 ```php
 stoker.welcomeonindex.listener:
     class: stoker\welcomeonindex\event\listener
@@ -83,4 +84,4 @@ stoker.welcomeonindex.listener:
     tags:
         - { name: event.listener }
 ```
-With just those few minor modifications, C.C. will be integrated into W.o.I.
+With just those few minor modifications, CC will be integrated into WOI
