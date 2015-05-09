@@ -8,8 +8,8 @@ This guide will use the Welcome on Index (WOI) extension by Stoker as an example
 
 It should be just as easy to modify any other applicable extension, such as MChat or Shoutbox, by referencing this guide. The main modifications are:
 * [Add our template code to your template](#the-template-code)
-* Add our php code to populate the new template variables
-* Update the services.yml with the new dependency variables
+* [Add our php code to populate the new template variables](the-event-listener)
+* [Update the services.yml with the new dependency variables](the-services.yml)
 
 ## The Template Code
 
@@ -43,7 +43,7 @@ If the element being collapsed does not have both the classes `topiclist forums`
 <div class="postbody mChatBodyFix collapsible">
 ```
 
-## The Event Listener:
+## The Event Listener
 Now we need to assign the two template variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN` using code based off of CC's own event listener.
 
 In WOI's `event.php` class, add the following code to the `main()` function:
