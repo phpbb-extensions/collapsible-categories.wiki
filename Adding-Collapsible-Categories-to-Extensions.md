@@ -1,6 +1,6 @@
 ## NOTE: THIS IS A DRAFT. CONTENT IS SUBJECT TO CHANGE
 
-Adding Collapsible Forum Categories to an existing extension should be fairly easy for an extension author to achieve.
+Adding Collapsible Forum Categories to an existing extension is easy for an extension author to achieve.
 
 Collapsible Categories (CC) is based around the structure of phpBB Prosilver's forum category layout. That's the element with the `forabg` class and the content to be hidden inside the element with the `topiclist forums` classes. If your extension already uses these classes and elements, it should be very easy to integrate. If not, you may need to re-work your extension or more deeply integrate new code into your extension based off of CC's template, javascript and CSS files.
 
@@ -18,7 +18,7 @@ Add the following anchor point just before `<div class="forabg">` so you have:
     style="display: none; height: 0"></a>
 	<div class="forabg">
 ```
-Note that it has a custom variable `S_FOO_HIDDEN`. It can be renamed to whatever makes sense for your extension.
+> Note that it has a custom variable `S_FOO_HIDDEN`. It can be renamed to whatever makes sense for your extension.
 
 Next add the button code after the first closing `<dl>` tag, so you have something like:
 ```html
@@ -31,12 +31,17 @@ Next add the button code after the first closing `<dl>` tag, so you have somethi
     data-ajax="phpbb_collapse" 
     data-overlay="true" 
     title="{L_COLLAPSIBLE_CATEGORIES_TITLE}" 
-    style="display: none;"></a>
+    style="display: none; line-height: 0;"></a>
 ```
-Note the custom variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN`.
+> Note the custom variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN`.
+
+If the element being collapsed does not have both the classes `topiclist forums` then you must add the class `collapsible` to the element that is being collapsed/expanded. For example, the MCHAT extension would be changed to:
+```html
+<div class="postbody mChatBodyFix collapsible">
+```
 
 ## The Event Listener:
-Now we need to assign those two template variables using code based off of CC's own event listener.
+Now we need to assign the two template variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN` using code based off of CC's own event listener.
 
 In WOI's `event.php` class, add the following code to the `main()` function:
 ```php
@@ -51,7 +56,7 @@ if ($this->operator !== null)
 	));
 }
 ```
-The `main()` function is the event used to load WOI so it is the logical location to define our two template events. Note that our code uses the `$template`, `$helper` and CC `$operator` objects, so those need to be added to the class constructor as dependencies.
+The `main()` function is the event used to load WOI on the index page, so it is the logical location to define our two template events. Note that our code uses the `$template`, `$helper` and CC `$operator` objects, so those need to be added to the class constructor as dependencies.
 
 In order to allow WOI to function in case CC is not installed, we need to make sure CC is an optional dependency. This is done by making the `$operator` from CC default to `null` in the constructor, and is also the reason the above code is wrapped in the conditional `if ($this->operator !== null)`.
 
@@ -70,6 +75,7 @@ public function __construct(
 	$this->operator = $operator;
 }
 ```
+> These changes are just suggestions. Your extension may require different names for the objects and can place this code wherever works best for your extension's design.
 
 ## The services.yml
 Finally, the `services.yml` needs to be updated with the additional dependencies we added to the event class constructor. Special note should be paid to the CC operator class, which is made optional by adding a `?` to it:
@@ -85,3 +91,8 @@ stoker.welcomeonindex.listener:
         - { name: event.listener }
 ```
 With just those few minor modifications, CC will be integrated into WOI
+
+It should be just as easy to modify any other applicable extension, such as MChat or Shoutbox, by referencing this guide. The main modifications are:
+* Add our template code to your template
+* Add our php code to populate the new template variables
+* Update the services.yml with the new dependency variables
