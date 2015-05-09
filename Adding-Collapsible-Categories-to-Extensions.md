@@ -6,9 +6,12 @@ Collapsible Categories (CC) is based around the structure of phpBB Prosilver's f
 
 This guide will use the Welcome on Index (WOI) extension by Stoker as an example.
 
-There are three WOI files that require modification:
+It should be just as easy to modify any other applicable extension, such as MChat or Shoutbox, by referencing this guide. The main modifications are:
+* [Add our template code to your template](Adding-Collapsible-Categories-to-Extensions#The-Template-Code)
+* Add our php code to populate the new template variables
+* Update the services.yml with the new dependency variables
 
-## The Template Code:
+## The Template Code
 
 CC's template events are designed for the `forumrow` loop and can not be used by WOI. WOI displays a single (non-looped) `forabg` element on the index page, so we need to hard code some template code into the WOI `index_body_mark_forums_before.html` file, loosely based on what is in CC's template events.
 
@@ -91,8 +94,3 @@ stoker.welcomeonindex.listener:
         - { name: event.listener }
 ```
 With just those few minor modifications, CC will be integrated into WOI
-
-It should be just as easy to modify any other applicable extension, such as MChat or Shoutbox, by referencing this guide. The main modifications are:
-* Add our template code to your template
-* Add our php code to populate the new template variables
-* Update the services.yml with the new dependency variables
