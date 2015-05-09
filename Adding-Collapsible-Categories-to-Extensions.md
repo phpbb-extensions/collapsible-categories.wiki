@@ -8,8 +8,8 @@ This guide will use the Welcome on Index (WOI) extension by Stoker as an example
 
 It should be just as easy to modify any other applicable extension, such as MChat or Shoutbox, by referencing this guide. The main modifications are:
 * [Add our template code to your template](#the-template-code)
-* [Add our php code to populate the new template variables](the-event-listener)
-* [Update the services.yml with the new dependency variables](the-services.yml)
+* [Add our php code to populate the new template variables](#the-event-listener)
+* [Update the services.yml with the new dependency variables](#the-services.yml)
 
 ## The Template Code
 
