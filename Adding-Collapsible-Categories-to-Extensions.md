@@ -2,7 +2,7 @@
 
 Adding Collapsible Forum Categories to an existing extension is easy for an extension author to achieve.
 
-Collapsible Categories (CC) is based around the structure of phpBB Prosilver's forum category layout. That's the element with the `forabg` class and the content to be hidden inside the element with the `topiclist forums` classes. If your extension already uses these classes and elements, it should be very easy to integrate. If not, you may need to re-work your extension or more deeply integrate new code into your extension based off of CC's template, javascript and CSS files.
+Collapsible Categories (CC) is based around the structure of phpBB Prosilver's forum category layout. That's the element with the `forabg` class and the content to be hidden inside the element with the `topiclist forums` classes.
 
 This guide will use the Welcome on Index (WOI) extension by Stoker as an example.
 
