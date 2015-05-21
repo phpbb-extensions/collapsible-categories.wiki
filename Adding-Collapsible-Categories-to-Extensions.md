@@ -64,7 +64,7 @@ public function __construct(
 }
 ```
 
-Now we can add the following code to the WOI's `main()` function:
+Now we can add the following code to WOI's `main()` function:
 ```php
 if ($this->operator !== null)
 {
