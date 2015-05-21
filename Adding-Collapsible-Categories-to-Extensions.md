@@ -1,4 +1,4 @@
-## NOTE: THIS IS A DRAFT. CONTENT IS SUBJECT TO CHANGE
+## NOTE: THIS IS A DRAFT. CONTENT IS SUBJECT TO CHANGE.
 
 Adding Collapsible Forum Categories to an existing extension is easy for an extension author to achieve.
 
