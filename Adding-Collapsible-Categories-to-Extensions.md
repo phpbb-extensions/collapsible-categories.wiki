@@ -44,24 +44,9 @@ If the element being collapsed does not have both the classes `topiclist forums`
 ```
 
 ## The Event Listener
-Now we need to assign the two template variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN` using code based off of CC's own event listener.
+Now we need to assign the two template variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN`.
 
-In WOI's `event.php` class, add the following code to the `main()` function:
-```php
-if ($this->operator !== null)
-{
-	$fid = 'foo_1'; // can be any unique string to identify your extension's collapsible element
-	$this->template->assign_vars(array(
-		'S_FOO_HIDDEN' => in_array($fid, $this->operator->get_user_categories()),
-		'U_FOO_COLLAPSE_URL' => $this->helper->route('phpbb_collapsiblecategories_main_controller', array(
-			'forum_id' => $fid,
-			'hash' => generate_link_hash("collapsible_$fid")))
-	));
-}
-```
-The `main()` function is the event used to load WOI on the index page, so it is the logical location to define our two template events. Note that our code uses the `$template`, `$helper` and CC `$operator` objects, so those need to be added to the class constructor as dependencies.
-
-In order to allow WOI to function in case CC is not installed, we need to make sure CC is an optional dependency. This is done by making the `$operator` from CC default to `null` in the constructor, and is also the reason the above code is wrapped in the conditional `if ($this->operator !== null)`.
+We can use WOI's `main()` function in the `event.php` class to assign these variables. We will also be needing the `$template`, `$helper` and CC's `$operator` objects, so they need to be added to the class constructor as dependencies (if not already there). The `$operator` object from CC will need to be optional, so it should be defined at the end of the arguments list with a default value of `null`.
 
 The constructor should look like:
 ```php
@@ -78,7 +63,21 @@ public function __construct(
 	$this->operator = $operator;
 }
 ```
-> These changes are just suggestions. Your extension may require different names for the objects and can place this code wherever works best for your extension's design.
+
+Now we can add the following code to the WOI's `main()` function:
+```php
+if ($this->operator !== null)
+{
+	$fid = 'foo_1'; // can be any unique string to identify your extension's collapsible element
+	$this->template->assign_vars(array(
+		'S_FOO_HIDDEN' => in_array($fid, $this->operator->get_user_categories()),
+		'U_FOO_COLLAPSE_URL' => $this->helper->route('phpbb_collapsiblecategories_main_controller', array(
+			'forum_id' => $fid,
+			'hash' => generate_link_hash("collapsible_$fid")))
+	));
+}
+```
+> Note that our code is wrapped in a conditional. This is very important and means that this code will only run if CC is installed and properly loaded.
 
 ## The services.yml
 Finally, the `services.yml` needs to be updated with the additional dependencies we added to the event class constructor. Special note should be paid to the CC operator class, which is made optional by adding a `?` to it:
@@ -93,4 +92,4 @@ stoker.welcomeonindex.listener:
     tags:
         - { name: event.listener }
 ```
-With just those few minor modifications, CC will be integrated into WOI
+With just those few minor modifications, CC will be integrated into WOI.
