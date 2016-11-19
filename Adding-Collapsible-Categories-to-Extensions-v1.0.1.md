@@ -1,4 +1,4 @@
-## NOTE: THIS IS A DRAFT. CONTENT IS SUBJECT TO CHANGE.
+## NOTE: THIS IS FOR COLLAPSIBLE CATEGORIES 1.0.1 AND ABOVE.
 
 Adding Collapsible Forum Categories to an existing extension is easy for an extension author to achieve.
 
