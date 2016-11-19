@@ -1,4 +1,4 @@
-## NOTE: This page contains documentation that will work with Collpasible Categories 1.0.1 and above.
+## NOTE: This page contains documentation that will work for Collpasible Categories 1.0.1 and above.
 
 Adding Collapsible Forum Categories to an existing extension is easy for an extension author to achieve.
 
