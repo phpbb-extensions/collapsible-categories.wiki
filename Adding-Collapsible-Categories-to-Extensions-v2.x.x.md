@@ -26,7 +26,7 @@ Add the following anchor point just before `<div class="forabg">` so you have:
 Next add the button code after the first closing `<dl>` tag, so you have something like:
 ```html
 <dl class="icon">
-    <dt><div class="list-inner" style="width:90%;">{L_WELCOME_TO_MOD} {SITENAME}</div></dt>
+    <dt><div class="list-inner" style="width:90%;">{{ lang('WELCOME_TO_MOD') }} {{ SITENAME }}</div></dt>
 </dl>
 <a href="{{ U_FOO_COLLAPSE_URL }}"
    class="collapse-btn"
