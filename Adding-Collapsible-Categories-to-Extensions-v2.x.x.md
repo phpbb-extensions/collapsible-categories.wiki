@@ -16,7 +16,7 @@ It should be just as easy to modify any other applicable extension, such as MCha
 CC's template events are designed for the `forumrow` loop and can not be used by WOI. WOI displays a single (non-looped) `forabg` element on the index page, so we need to hard code some template code into the WOI `index_body_mark_forums_before.html` file, loosely based on what is in CC's template events.
 
 Add the following anchor point just before `<div class="forabg">` so you have:
-```html
+```twig
 <a class="category{% if S_FOO_HIDDEN %} hidden-category{% endif %}" 
     style="display: none; height: 0"></a>
     <div class="forabg">
@@ -24,7 +24,7 @@ Add the following anchor point just before `<div class="forabg">` so you have:
 > Note that it has a custom variable `S_FOO_HIDDEN`. It can be renamed to whatever makes sense for your extension.
 
 Next add the button code after the first closing `<dl>` tag, so you have something like:
-```html
+```twig
 <dl class="icon">
     <dt><div class="list-inner" style="width:90%;">{{ lang('WELCOME_TO_MOD') }} {{ SITENAME }}</div></dt>
 </dl>
