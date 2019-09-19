@@ -28,17 +28,11 @@ Next add the button code after the first closing `<dl>` tag, so you have somethi
 <dl class="icon">
     <dt><div class="list-inner" style="width:90%;">{{ lang('WELCOME_TO_MOD') }} {{ SITENAME }}</div></dt>
 </dl>
-<a href="{{ U_FOO_COLLAPSE_URL }}"
-   class="collapse-btn"
-   data-hidden="{{ S_FOO_HIDDEN }}"
-   data-ajax="phpbb_collapse"
-   data-overlay="true"
-   title="{{ lang('COLLAPSIBLE_CATEGORIES_TITLE') }}"
-   style="display: none; line-height: 0;">
-    <i class="fa {% if S_FOO_HIDDEN %}fa-plus-square{% else %}fa-minus-square{% endif %}"></i>
-</a>
+{% set S_CC_FORUM_HIDDEN = S_FOO_HIDDEN %}
+{% set U_CC_COLLAPSE_URL = U_FOO_COLLAPSE_URL %}
+{% include '@phpbb_collapsiblecategories/collapsible_categories_button.html' ignore missing %}
 ```
-> Note the custom variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN`.
+> Note the custom variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN` which will need to be set next.
 
 If the element being collapsed does not have both the classes `topiclist forums` then you must add the class `collapsible` to the element that is being collapsed/expanded. For example, the MCHAT extension would be changed to:
 ```html
