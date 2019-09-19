@@ -32,7 +32,9 @@ Next add the button code after the first closing `<dl>` tag, so you have somethi
 {% set U_CC_COLLAPSE_URL = U_FOO_COLLAPSE_URL %}
 {% include '@phpbb_collapsiblecategories/collapsible_categories_button.html' ignore missing %}
 ```
-> Note the custom variables `U_FOO_COLLAPSE_URL` and `S_FOO_HIDDEN` which will need to be set next.
+> Important: Note the use of `ignore missing` which must be present to prevent problems with the rendering of your extension when Collapsible Categories is not installed.
+
+> Note the custom variables `S_FOO_HIDDEN` and `U_FOO_COLLAPSE_URL` which will need to be set next.
 
 If the element being collapsed does not have both the classes `topiclist forums` then you must add the class `collapsible` to the element that is being collapsed/expanded. For example, the MCHAT extension would be changed to:
 ```html
